@@ -88,8 +88,5 @@ export function advanceMission(state, keys, dt) {
   }
   if (state.ship.fuel <= 0) return finish(state, 'fuel');
   if (state.elapsed >= linkWindow) return finish(state, 'window');
-  if (state.ship.fuel < 15 && !state.signal.startsWith('Reserve')) {
-    state.signal = 'Reserve low · plot a return to Kite Anchorage';
-  }
   return null;
 }

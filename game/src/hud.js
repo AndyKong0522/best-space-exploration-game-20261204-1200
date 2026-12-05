@@ -24,6 +24,7 @@ export function createHud(sector) {
   const frame = get('frame');
   const fuel = get('fuel');
   const tank = get('tank');
+  const propellant = tank.parentElement.querySelector('small');
   const ore = get('ore');
   const clock = get('clock');
   const target = get('target');
@@ -61,6 +62,7 @@ export function createHud(sector) {
     text(fuel, String(remaining));
     tank.value = remaining;
     tank.classList.toggle('low', remaining <= 24);
+    text(propellant, state.phase === 'flight' && ship.fuel < 15 ? 'PROPELLANT LOW' : 'PROPELLANT');
     text(ore, String(ship.ore).padStart(3, '0'));
     const seconds = Math.ceil(linkWindow - state.elapsed);
     text(clock, missionTime(seconds));
