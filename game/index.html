@@ -1,19 +1,62 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Block Dodger</title>
-<style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  /* Read aloud, never shown: the status line screen readers announce. */
-  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starfall Survey</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./survey.css">
 </head>
 <body>
-<canvas id="game" aria-label="Block Dodger: move the paddle left and right to dodge falling blocks and catch coins"></canvas>
-<p id="status" role="status" aria-live="polite"></p>
-<script type="module" src="./src/main.js"></script>
+  <main id="frame" data-phase="title">
+    <canvas id="space" aria-label="Sector map with the survey skiff and survey sites"></canvas>
+    <header class="flight bar">
+      <div class="brand"><span class="mark">✦</span><div><strong>STARFALL <i>SURVEY</i></strong><small id="flight-sector"></small></div></div>
+      <div class="metric propellant"><small>PROPELLANT</small><strong><span id="fuel">100</span>%</strong><meter id="tank" min="0" max="100" value="100"></meter></div>
+      <div class="metric"><small>ORE ABOARD</small><strong id="ore">000</strong><span class="unit"> KG</span></div>
+      <div class="metric"><small>LINK WINDOW</small><strong id="clock">00:54</strong></div>
+      <button id="mute" type="button" aria-pressed="false" aria-label="Mute sound">M · SOUND ON</button>
+    </header>
+    <aside class="flight console">
+      <section class="nav">
+        <div class="section-label"><span>◆ NAV TARGET</span><span>TAB ↹</span></div>
+        <h2 id="target"></h2>
+        <p id="target-type"></p>
+        <div class="nav-readout"><span id="distance"></span><span id="bearing"></span></div>
+        <div class="reserve"><span><kbd>H</kbd> HOMEWARD FUEL</span><strong id="reserve"></strong></div>
+      </section>
+      <section class="journal">
+        <div class="section-label"><span>FIELD LOG</span><span id="chart-count"></span></div>
+        <ol id="log" aria-live="polite"></ol>
+      </section>
+    </aside>
+    <footer class="flight deck">
+      <div class="controls"><kbd>WASD</kbd> Fly <kbd>S</kbd> Brake <kbd>R</kbd> Restart</div>
+      <p id="signal" role="status"></p>
+      <div class="actions"><button id="scan" type="button"><kbd>E</kbd> Scan</button><button id="land" type="button"><kbd>F</kbd> Land</button></div>
+    </footer>
+    <section class="briefing" id="briefing" aria-labelledby="title">
+      <div class="signature"><span class="mark">✦</span> STARFALL FIELD EXPEDITIONS</div>
+      <p class="sector" id="title-sector"></p>
+      <h1 id="title">STARFALL<br><em>SURVEY</em></h1>
+      <p class="intro">Chart a quiet frontier. Follow its signals,<br>collect ore, and dock before the link closes.</p>
+      <div class="brief-controls"><kbd>WASD / ↑←↓→</kbd> Fly <kbd>E / SPACE</kbd> Scan <kbd>F</kbd> Land<br><kbd>TAB</kbd> Target <kbd>H</kbd> Home <kbd>M</kbd> Sound <kbd>R</kbd> Restart</div>
+      <button class="primary" id="launch" type="button">Press Enter to launch <span>↗</span></button>
+    </section>
+    <section class="debrief" id="debrief" aria-labelledby="result" hidden>
+      <div class="signature"><span class="mark">✦</span> STARFALL · MISSION RECORD</div>
+      <p class="sector" id="end-sector"></p>
+      <h2 id="result"></h2>
+      <p id="outcome"></p>
+      <dl id="manifest">
+        <div><dt>SECTOR CHARTED</dt><dd id="coverage"></dd></div>
+        <div><dt>DISCOVERIES</dt><dd id="finds"></dd></div>
+        <div><dt>ORE SECURED</dt><dd id="recovered"></dd></div>
+      </dl>
+      <ol id="archive"></ol>
+      <button class="primary" id="again" type="button">Fly Again <span>R ↻</span></button>
+    </section>
+  </main>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
